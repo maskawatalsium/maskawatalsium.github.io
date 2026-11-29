@@ -356,6 +356,7 @@ const many = items.length > 1;
   }
 
   .g-main .swiper-slide {
+    position: relative;
     display: grid;
     place-items: center;
     aspect-ratio: 16 / 10;
@@ -363,23 +364,20 @@ const many = items.length > 1;
     box-sizing: border-box;
   }
 
+  /* The image box is pinned inside the slide's padding and the image is scaled with
+     object-fit: contain, so figures of any aspect ratio are shown whole, never cropped. */
   .g-image {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 100%;
-    height: 100%;
+    position: absolute;
+    inset: 12px;
+    display: block;
     cursor: zoom-in;
   }
 
   .g-image img {
-    max-width: 100%;
-    max-height: 100%;
-    width: auto;
-    height: auto;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
     display: block;
-    border-radius: 3px;
   }
 
   .zoom-hint {
@@ -571,6 +569,10 @@ const many = items.length > 1;
   @media (max-width: 640px) {
     .g-main .swiper-slide {
       padding: 6px;
+    }
+
+    .g-image {
+      inset: 6px;
     }
 
     .g-nav {
