@@ -9,14 +9,24 @@ methods: [Wien-filter (E×B) velocity selection, electrostatic and magnetostatic
 tools: [SolidWorks, COMSOL Multiphysics]
 status: Ongoing — measured spectra are unpublished
 figures:
+  - src: /assets/img/research/exb-iso.png
+    caption: The probe assembly with the housing shown transparent — magnet pair and filter electrodes inside, entrance collimator on the left, drift tube and collector on the right.
   - src: /assets/img/research/exb-assembly-labelled.png
-    caption: Probe assembly with the housing shown transparent — entrance collimator, magnet pair and filter electrodes, drift tube and cone collector.
-  - src: /assets/img/research/exb-assembly.png
-    caption: Closed housing with the collector flange, as prepared for manufacture.
-  - src: /assets/img/research/exb-bfield.png
+    caption: Labelled assembly — entrance collimator, magnets, electrodes, drift tube and cone collector.
+  - src: /assets/img/research/exb-section.png
+    caption: Side section through the filter — the two permanent magnets above and below the electrode gap.
+  - src: /assets/img/research/exb-closed.png
+    caption: Closed housing with the collimator and collector tubes, as prepared for manufacture.
+  - src: /assets/img/research/exb-trajectories.png
+    caption: Simulated ion trajectories through the filter — only ions at the selected velocity pass straight to the collector; slower or faster ions are deflected into the walls.
+  - src: /assets/img/research/exb-bfield-2.png
     caption: Simulated magnetic flux density and field lines across the filter section.
-  - src: /assets/img/research/exb-efield.png
-    caption: Simulated electric field between the deflection plates at the top of the voltage sweep.
+  - src: /assets/img/research/exb-efield-2.png
+    caption: Simulated electric field between the deflection plates.
+  - src: /assets/img/research/exb-side-field.png
+    caption: Field distribution along the length of the filter section.
+  - src: /assets/img/research/exb-axial-section.png
+    caption: Cross-section looking along the probe axis, with the drift-tube outline at the centre.
   - src: /assets/img/research/exb-sim-model.png
     caption: Simplified probe geometry used for the field simulation.
 links:
@@ -30,6 +40,8 @@ voltage at a fixed magnetic field turns the beam into a velocity spectrum, one p
 
 I designed the probe with interchangeable entrance collimators, drift tubes, filter electrodes and a
 cone collector, so resolution and signal can be traded in the experiment, and prepared the full
-drawing set for fabrication. COMSOL models of the fields and of a mixed xenon beam were used to tune
-the geometry. The planned test sweeps the plate voltage from 40 V to 220 V in front of a Hall
-thruster, with magnetic-field mapping and sensitive collector-current measurement.
+drawing set for fabrication. COMSOL models of the electric and magnetic fields, and particle tracing
+of a mixed xenon beam, were used to tune the geometry so that the selected ions travel straight to
+the collector while the rest are filtered out. The planned test sweeps the plate voltage from 40 V
+to 220 V in front of a Hall thruster, with magnetic-field mapping and sensitive collector-current
+measurement.

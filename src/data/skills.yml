@@ -5,7 +5,11 @@
   items:
     - COMSOL Multiphysics
     - MATLAB
+    - SU2 (RANS CFD)
+    - XFOIL
+    - OpenRocket
     - OpenVSP
+    - PyVista
     - 0-D plasma/thermal modelling
 
 - group: CAD & drawings
@@ -24,7 +28,8 @@
 
 - group: Programming & documentation
   items:
-    - Python (basic)
+    - Python
+    - Java
     - Arduino (C)
     - MySQL / SQL
     - LaTeX

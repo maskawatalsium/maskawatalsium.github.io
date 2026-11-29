@@ -1,7 +1,7 @@
 ---
 title: Airliner CAD Model in Autodesk Inventor
 description: A self-initiated 3-D model of a twin-engine airliner, built from scratch out of curiosity.
-importance: 5
+importance: 8
 period: 2022
 affiliation: Personal project
 methods: [Solid and surface modelling, assembly]

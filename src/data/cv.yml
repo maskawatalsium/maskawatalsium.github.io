@@ -213,13 +213,13 @@ cv:
 
     skills:
       - label: Modelling & simulation
-        details: MATLAB, COMSOL Multiphysics, 0-D plasma/thermal modelling, NASA OpenVSP (geometry & mass properties), experimental data analysis
+        details: MATLAB, COMSOL Multiphysics, SU2 (RANS CFD), XFOIL, OpenRocket, NASA OpenVSP, 0-D plasma/thermal modelling, experimental data analysis
       - label: CAD & drawings
         details: SolidWorks, AutoCAD, Autodesk Inventor, Autodesk Fusion 360 — part/assembly modelling and engineering drawings
       - label: Experimental
         details: Vacuum testing, Type-C thermocouple instrumentation, CNC/EDM part fabrication
       - label: Programming & tools
-        details: Python (basic), Arduino (C), MySQL / SQL data extraction, n8n workflow automation, LaTeX
+        details: Python (NumPy, Matplotlib, PyVista), Java, Arduino (C), MySQL / SQL data extraction, n8n workflow automation, LaTeX
       - label: Documentation
         details: Technical reports and presentations, Microsoft Office, Adobe Photoshop and Illustrator, Notion
       - label: Languages
