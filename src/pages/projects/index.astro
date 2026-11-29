@@ -27,7 +27,15 @@ const projects = (await getCollection('projects', (p) => p.data.category !== 're
       description: p.data.description ?? '',
       period: p.data.period ?? '',
       href: withBase(`/projects/${p.id}/`),
-      preview: preview ? withBase(preview) : undefined,
+      // Hover preview uses the lightweight WebP display copy of the image.
+      preview: preview
+        ? withBase(
+            `/assets/img/md/${preview
+              .split('/')
+              .pop()
+              ?.replace(/\.[^.]+$/, '')}.webp`,
+          )
+        : undefined,
       thumb,
     };
   });
@@ -83,12 +91,35 @@ const projects = (await getCollection('projects', (p) => p.data.category !== 're
 
     const img = card.querySelector('img') as HTMLImageElement;
     const text = card.querySelector('p') as HTMLParagraphElement;
+    const rows = [...document.querySelectorAll<HTMLAnchorElement>('.proj-row')];
 
-    document.querySelectorAll<HTMLAnchorElement>('.proj-row').forEach((row) => {
-      row.addEventListener('mouseenter', () => {
+    // Warm the cache so previews appear instantly on first hover.
+    const warm = () =>
+      rows.forEach((r) => {
+        if (r.dataset.preview) new Image().src = r.dataset.preview;
+      });
+    if ('requestIdleCallback' in window) window.requestIdleCallback(warm);
+    else setTimeout(warm, 300);
+
+    // Position updates are batched to one per animation frame.
+    let px = 0;
+    let py = 0;
+    let frame = 0;
+    const place = () => {
+      frame = 0;
+      const w = card.offsetWidth;
+      const h = card.offsetHeight;
+      let x = px + 28;
+      if (x + w > window.innerWidth - 12) x = px - w - 28;
+      const y = Math.max(70, Math.min(py - h / 2, window.innerHeight - h - 12));
+      card.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    };
+
+    rows.forEach((row) => {
+      row.addEventListener('mouseenter', (e) => {
         const src = row.dataset.preview;
         if (src) {
-          img.src = src;
+          if (img.getAttribute('src') !== src) img.src = src;
           img.hidden = false;
           text.hidden = true;
         } else {
@@ -96,17 +127,16 @@ const projects = (await getCollection('projects', (p) => p.data.category !== 're
           text.hidden = false;
           text.textContent = row.dataset.text ?? '';
         }
+        px = e.clientX;
+        py = e.clientY;
+        place();
         card.classList.add('show');
       });
       row.addEventListener('mouseleave', () => card.classList.remove('show'));
       row.addEventListener('mousemove', (e) => {
-        const w = card.offsetWidth;
-        const h = card.offsetHeight;
-        let x = e.clientX + 28;
-        let y = e.clientY - h / 2;
-        if (x + w > window.innerWidth - 12) x = e.clientX - w - 28;
-        y = Math.max(70, Math.min(y, window.innerHeight - h - 12));
-        card.style.transform = `translate(${x}px, ${y}px)`;
+        px = e.clientX;
+        py = e.clientY;
+        if (!frame) frame = requestAnimationFrame(place);
       });
     });
   }
@@ -136,9 +166,11 @@ const projects = (await getCollection('projects', (p) => p.data.category !== 're
     border-bottom: 1px solid var(--global-divider-color);
     text-decoration: none;
     color: var(--global-text-color);
-    transition:
-      padding-left 0.25s ease,
-      background-color 0.25s ease;
+  }
+
+  /* Slide the row content with a transform (GPU-composited, no re-layout). */
+  .proj-row > * {
+    transition: transform 0.22s ease;
   }
 
   .proj-thumb {
@@ -156,7 +188,8 @@ const projects = (await getCollection('projects', (p) => p.data.category !== 're
     background-repeat: no-repeat;
     transition:
       color 0.2s ease,
-      background-size 0.3s ease;
+      background-size 0.3s ease,
+      transform 0.22s ease;
   }
 
   .proj-year {
@@ -178,8 +211,12 @@ const projects = (await getCollection('projects', (p) => p.data.category !== 're
 
   .proj-row:hover,
   .proj-row:focus-visible {
-    padding-left: 0.9rem;
     outline: none;
+  }
+
+  .proj-row:hover .proj-name,
+  .proj-row:focus-visible .proj-name {
+    transform: translateX(0.7rem);
   }
 
   .proj-row:hover .proj-name,
@@ -201,6 +238,7 @@ const projects = (await getCollection('projects', (p) => p.data.category !== 're
   }
 
   .proj-preview {
+    will-change: transform, opacity;
     position: fixed;
     top: 0;
     left: 0;

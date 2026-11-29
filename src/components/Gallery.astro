@@ -32,12 +32,23 @@ const thumbOf = (path: string) =>
       ?.replace(/\.[^.]+$/, '')}.jpg`,
   );
 
+/** Lightweight display copy shown on the stage: /assets/img/md/<basename>.webp */
+const mdOf = (path: string) =>
+  withBase(
+    `/assets/img/md/${path
+      .split('/')
+      .pop()
+      ?.replace(/\.[^.]+$/, '')}.webp`,
+  );
+
 const items = figures.map((f) => {
   const type = f.type ?? 'image';
   return {
     ...f,
     type,
     url: withBase(f.src),
+    mdUrl: type === 'image' ? mdOf(f.src) : undefined,
+    webmUrl: type === 'video' ? withBase(f.src.replace(/\.mp4$/, '.webm')) : undefined,
     posterUrl: f.poster ? withBase(f.poster) : undefined,
     thumbUrl: type === 'video' ? (f.poster ? thumbOf(f.poster) : undefined) : thumbOf(f.src),
     alt: f.alt ?? f.caption,
@@ -53,12 +64,14 @@ const items = figures.map((f) => {
           <div class:list={['plate', 'stage-item', 'is-video', { active: i === 0 }]} data-index={i}>
             <video
               class="js-player"
-              src={f.url}
               poster={f.posterUrl}
               playsinline
-              preload="none"
+              preload="metadata"
               aria-label={f.alt}
-            />
+            >
+              <source src={f.url} type="video/mp4" />
+              {f.webmUrl && <source src={f.webmUrl} type="video/webm" />}
+            </video>
           </div>
         ) : (
           <button
@@ -70,7 +83,13 @@ const items = figures.map((f) => {
             aria-label={`Enlarge: ${f.alt}`}
             tabindex={i === 0 ? 0 : -1}
           >
-            <img src={f.url} alt={f.alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+            <img
+              src={f.mdUrl}
+              alt={f.alt}
+              loading={i === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              onerror={`this.onerror=null;this.src='${f.url}'`}
+            />
             <span class="zoom-hint">Click to enlarge</span>
           </button>
         ),
@@ -204,9 +223,27 @@ const items = figures.map((f) => {
     lastFocus?.focus();
   }
 
+  /** Load every stage image once the gallery is near the viewport, so switching is instant. */
+  const preloader =
+    'IntersectionObserver' in window
+      ? new IntersectionObserver(
+          (entries, obs) => {
+            for (const e of entries) {
+              if (!e.isIntersecting) continue;
+              obs.unobserve(e.target);
+              e.target.querySelectorAll<HTMLImageElement>('.stage-item img').forEach((img) => {
+                img.loading = 'eager';
+              });
+            }
+          },
+          { rootMargin: '600px 0px' },
+        )
+      : null;
+
   function initGallery(root: HTMLElement) {
     if (root.dataset.ready) return;
     root.dataset.ready = '1';
+    preloader?.observe(root);
 
     root.querySelectorAll<HTMLVideoElement>('video.js-player').forEach((v) => {
       players.set(
@@ -296,16 +333,34 @@ const items = figures.map((f) => {
     display: block;
   }
 
-  .stage-item {
-    aspect-ratio: 16 / 10;
-    display: none;
-  }
-
-  .stage-item.active {
+  /* All stage items are stacked in one grid cell and crossfade, so switching is instant
+     (images stay decoded instead of being re-decoded from display: none). */
+  .stage {
     display: grid;
   }
 
+  .stage-item {
+    grid-area: 1 / 1;
+    aspect-ratio: 16 / 10;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.18s ease,
+      visibility 0s linear 0.18s,
+      border-color 0.2s ease;
+  }
+
+  .stage-item.active {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 0.18s ease,
+      visibility 0s,
+      border-color 0.2s ease;
+  }
+
   .stage-item.is-video {
+    align-self: center;
     aspect-ratio: auto;
     padding: 0;
     background: #000;
