@@ -1,7 +1,7 @@
 ---
 title: Conceptual Design of a Hypersonic VTOL Mars Rocket Aircraft
 description: '"Ares Kestrel" — a two-crew, LH₂/LO₂ rocket aircraft for runway-free, point-to-point travel on Mars, built around a complete OpenVSP model.'
-importance: 1
+importance: 7
 period: Jul 2026
 affiliation: Modern Aircraft Configuration Design (course) · Beijing Institute of Technology
 methods: [Configuration trade study, mass budget from OpenVSP MassProp, ideal rocket equation, thrust-to-weight through the burn]
@@ -33,9 +33,9 @@ figures:
 
 - Modelled the full configuration in **OpenVSP**: lifting body, cranked-delta wing, canted vertical
   tails, aft strakes, twin LH₂/LO₂ engines with bell nozzles, VTOL lift pods, a two-crew canopy,
-  landing gear, and internal fuel, oxidizer and payload masses.
+  landing gear, and internal fuel, oxidiser and payload masses.
 - Closed the mass budget with **MassProp**: **48,096 kg** gross, of which 10,000 kg LH₂ and
-  25,000 kg LO₂ (72.8 % propellant), with a **500 kg** payload; wing span 17.83 m, area 48.86 m²,
+  25,000 kg LO₂ (72.8% propellant), with a **500 kg** payload; wing span 17.83 m, area 48.86 m²,
   body length 15.9 m.
 - With an assumed 450 s specific impulse the ideal **Δv is 5.74 km/s**. With 240 kN installed thrust,
   Mars **T/W rises from 1.35 at lift-off to 2.11 mid-burn and 4.94 at burnout**.

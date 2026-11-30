@@ -1,48 +1,17 @@
 {
-  "name": "as-folio",
-  "description": "A clean, responsive Astro theme for academics and researchers",
-  "version": "2.0.1",
-  "author": "Dadang NH <hello@dadangnh.com>",
-  "homepage": "https://github.com/dadangnh/as-folio",
+  "name": "maskawatalsium.github.io",
+  "description": "Academic portfolio of Maskawat Al Sium (electric propulsion, plasma diagnostics, aerospace design), built on the as-folio Astro template",
+  "version": "1.0.0",
+  "author": "Maskawat Al Sium",
+  "homepage": "https://maskawatalsium.github.io",
   "repository": {
     "type": "git",
-    "url": "https://github.com/dadangnh/as-folio"
+    "url": "https://github.com/maskawatalsium/maskawatalsium.github.io"
   },
-  "bugs": {
-    "url": "https://github.com/dadangnh/as-folio/issues"
-  },
-  "keywords": [
-    "astro",
-    "astro-theme",
-    "astro-component",
-    "academic",
-    "portfolio",
-    "template",
-    "as-folio",
-    "bibtex",
-    "publications"
-  ],
-  "license": "MIT",
   "type": "module",
   "packageManager": "yarn@4.13.0",
   "engines": {
     "node": ">=24"
-  },
-  "files": [
-    "src/",
-    "public/",
-    "astro.config.mjs",
-    "tsconfig.json",
-    ".prettierrc.yaml",
-    "netlify.toml",
-    "vercel.json",
-    "QUICKSTART.md",
-    "CUSTOMIZE.md",
-    "MIGRATE.md",
-    "LICENSE"
-  ],
-  "peerDependencies": {
-    "astro": ">=6.4.0"
   },
   "scripts": {
     "dev": "astro dev",
@@ -132,5 +101,7 @@
     "typescript": "^6.0.0",
     "typescript-eslint": "^8.61.1",
     "vitest": "^4.1.9"
-  }
+  },
+  "private": true,
+  "license": "MIT"
 }

@@ -1,7 +1,7 @@
 ---
 title: Koopman Operator Learning for Quadrotor Model Predictive Control
 description: Learning a lifted linear model of a quadrotor from data, then using it inside a linear MPC to track an aggressive 3-D trajectory.
-importance: 4
+importance: 5
 period: Jan 2026
 affiliation: Aircraft Guidance and Control Theory (course) · Beijing Institute of Technology
 methods: [Koopman operator, EDMD with control, SE(3) rigid-body dynamics, linear MPC as a quadratic program, dirty-derivative velocity estimation]

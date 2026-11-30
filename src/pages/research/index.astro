@@ -32,7 +32,10 @@ const papers = parseBibtex(bibRaw).map((e) => {
 });
 ---
 
-<Page title="Research" description={`Research by ${site.author.name}`}>
+<Page
+  title="Research"
+  description="Research by Maskawat Al Sium on electric propulsion: an E×B probe for ion-velocity diagnostics and a 50 A LaB₆ hollow cathode, plus publications."
+>
   <div class="post">
     <SectionHead
       title="Plasma sources and diagnostics for electric propulsion"
@@ -69,8 +72,7 @@ const papers = parseBibtex(bibRaw).map((e) => {
                   ))}
                 </p>
                 <p class="pub-venue">
-                  <em>{p.venue}</em>
-                  {p.details && `, ${p.details}`}
+                  {[<em>{p.venue}</em>, p.details ? `, ${p.details}` : '']}
                   {p.doi && (
                     <>
                       {' · '}

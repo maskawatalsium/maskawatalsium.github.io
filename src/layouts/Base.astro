@@ -228,8 +228,6 @@ const personJsonLd = isHome ? JSON.stringify({
       <slot />
     </main>
 
-    <!-- Newsletter (shown in footer area if enabled) -->
-    {site.features.newsletter && <slot name="newsletter" />}
 
     {site.footer.position !== 'hidden' && <Footer />}
 

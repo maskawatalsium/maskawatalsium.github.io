@@ -21,6 +21,8 @@ const { title, description, affiliation, period, methods, tools, status, figures
   entry.data;
 
 const hasFacts = Boolean(status || methods?.length || tools?.length);
+/** Tags in sentence case ("mass budget" → "Mass budget"); tool names keep their own spelling. */
+const sentence = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const resolve = (href: string) => (href.startsWith('/') ? withBase(href) : href);
 const Title = asPage ? 'h1' : 'h2';
 ---
@@ -61,14 +63,15 @@ const Title = asPage ? 'h1' : 'h2';
 
     {
       hasFacts && (
-        <aside class="study-facts" aria-label="At a glance">
+        <details class="study-facts" open data-facts>
+          <summary>Methods and tools</summary>
           {status && <p class="fact-status">{status}</p>}
           {methods && methods.length > 0 && (
             <div class="fact">
               <h3>Methods</h3>
-              <ul class="chips">
+              <ul class="chips sentence">
                 {methods.map((m) => (
-                  <li>{m}</li>
+                  <li>{sentence(m)}</li>
                 ))}
               </ul>
             </div>
@@ -83,13 +86,24 @@ const Title = asPage ? 'h1' : 'h2';
               </ul>
             </div>
           )}
-        </aside>
+        </details>
       )
     }
   </div>
 
   {figures && figures.length > 0 && <Gallery figures={figures} />}
 </article>
+
+<script>
+  // On phones the facts box sits under the text, collapsed; on wider screens it stays open.
+  function setFacts() {
+    const narrow = window.matchMedia('(max-width: 760px)').matches;
+    document.querySelectorAll<HTMLDetailsElement>('details[data-facts]').forEach((d) => {
+      d.open = !narrow;
+    });
+  }
+  document.addEventListener('astro:page-load', setFacts);
+</script>
 
 <style>
   .study {
@@ -184,6 +198,10 @@ const Title = asPage ? 'h1' : 'h2';
     text-decoration: underline;
   }
 
+  .study-facts > summary {
+    display: none;
+  }
+
   .study-facts {
     padding: 1.1rem 1.2rem;
     border: 1px solid var(--global-divider-color);
@@ -244,6 +262,18 @@ const Title = asPage ? 'h1' : 'h2';
 
     .study-title {
       font-size: 1.4rem;
+    }
+
+    .study-facts > summary {
+      display: list-item;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--global-text-color);
+    }
+
+    .study-facts[open] > summary {
+      margin-bottom: 0.9rem;
     }
   }
 </style>

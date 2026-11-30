@@ -3,216 +3,154 @@ import ProfilePhoto from '@components/about/ProfilePhoto.astro';
 import SocialLinks from '@components/SocialLinks.astro';
 import { site } from '@config/site';
 import Base from '@layouts/Base.astro';
+import { withBase } from '@utils/base';
 import { getAuthors, getBoolField, getTitle, getVenue, getYear, parseBibtex } from '@utils/bibtex';
 import { getCollection, render } from 'astro:content';
 
 import AboutContent from '../data/about.mdx';
 import bibRaw from '../data/papers.bib?raw';
 
-// Announcements
-const allAnnouncements = site.announcements.enabled
-  ? (await getCollection('announcements'))
-      .filter((e) => !e.data.hidden)
-      .sort((a, b) => {
-        if (a.data.pinned !== b.data.pinned) return a.data.pinned ? -1 : 1;
-        return b.data.date.getTime() - a.data.date.getTime();
-      })
-      .slice(0, site.announcements.limit)
-  : [];
-
-// Latest posts
-const allPosts = site.latestPosts.enabled
-  ? (await getCollection('posts'))
-      .filter((p) => !p.data.hidden)
-      .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-      .slice(0, site.latestPosts.limit)
-  : [];
-
-const formatDate = (d: Date) =>
-  d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-
-// Selected publications
-const selectedPapers = site.selectedPapers.enabled
-  ? parseBibtex(bibRaw).filter((e) => getBoolField(e, 'selected'))
-  : [];
-
-// Pre-render announcement content
-const renderedAnnouncements = await Promise.all(
-  allAnnouncements.map(async (item) => ({ item, rendered: await render(item) })),
+// News: newest first, three lines.
+const news = (await getCollection('announcements'))
+  .filter((e) => !e.data.hidden)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+const renderedNews = await Promise.all(
+  news.map(async (item) => ({ item, ...(await render(item)) })),
 );
+const monthYear = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
+
+// Selected work cards.
+const work = [
+  {
+    title: 'E×B probe for ion-velocity diagnostics',
+    text: 'Design and field simulation of a Wien-filter probe for Hall-thruster plumes.',
+    img: '/assets/img/md/exb-iso.webp',
+    href: '/research/#exb-probe',
+  },
+  {
+    title: '50 A LaB₆ hollow cathode',
+    text: 'An instrumented, heater-less cathode and its thermal and discharge behaviour.',
+    img: '/assets/img/md/hc-40A.webp',
+    href: '/research/#hollow-cathode',
+  },
+  {
+    title: 'Hypersonic VTOL Mars rocket aircraft',
+    text: 'Conceptual design built around a complete OpenVSP model.',
+    img: '/assets/img/md/mars-render.webp',
+    href: '/projects/mars-vtol-rocket-aircraft/',
+  },
+];
+
+// Publications marked `selected` in papers.bib.
+const papers = parseBibtex(bibRaw)
+  .filter((e) => getBoolField(e, 'selected'))
+  .map((e) => ({
+    title: getTitle(e),
+    authors: getAuthors(e),
+    venue: getVenue(e),
+    year: getYear(e),
+    abbr: e.fields.abbr,
+    url: e.fields.html ?? (e.fields.doi ? `https://doi.org/${e.fields.doi}` : ''),
+  }));
 ---
 
 <Base isHome={true}>
   <div class="post page-container py-8">
     <header class="post-header">
-      <h1
-        class="post-title"
-        style="font-family: var(--font-sans); color: var(--global-text-color);"
-      >
-        {(site.title as string) === 'blank' ? site.author.name : site.title}
-      </h1>
-      {
-        site.author.subtitle && (
-          <p
-            class="desc"
-            style="color: var(--global-text-color-light);"
-            set:html={site.author.subtitle}
-          />
-        )
-      }
+      <h1 class="post-title">{site.author.name}</h1>
+      {site.author.subtitle && <p class="desc" set:html={site.author.subtitle} />}
     </header>
 
     <article>
-      <!-- Profile photo (floats right by default) -->
       <ProfilePhoto align="right" />
 
       <div class="clearfix">
-        <!-- Bio content from about.mdx -->
-        <div class="prose max-w-none">
+        <div class="prose bio max-w-none">
           <AboutContent />
         </div>
       </div>
 
-      <!-- Social icons -->
       {
         site.socials && (
           <div class="social mt-6">
-            <div class="contact-icons">
-              <SocialLinks />
-            </div>
+            <SocialLinks />
           </div>
         )
       }
 
-      <!-- Announcements / News -->
-      {
-        site.announcements.enabled && allAnnouncements.length > 0 && (
-          <section class="mt-8">
-            <h2 style="color: var(--global-text-color); border-bottom: 1px solid var(--global-divider-color); padding-bottom: 0.3rem;">
-              <a href={`${site.base}/news/`} style="color: inherit; text-decoration: none;">
-                news
+      <figure class="hero">
+        <img
+          src={withBase('/assets/img/research/hc-discharge-poster.jpg')}
+          alt="Xenon discharge from the 50 A LaB6 hollow cathode inside the vacuum chamber"
+          width="1280"
+          height="720"
+          loading="eager"
+        />
+        <figcaption>
+          My 50 A LaB₆ hollow cathode running in xenon, built for my BSc thesis.
+        </figcaption>
+      </figure>
+
+      <section class="home-section">
+        <h2>Selected work</h2>
+        <div class="work-grid">
+          {
+            work.map((w) => (
+              <a class="work-card" href={withBase(w.href)}>
+                <span class="work-img">
+                  <img src={withBase(w.img)} alt="" loading="lazy" decoding="async" />
+                </span>
+                <span class="work-title">{w.title}</span>
+                <span class="work-text">{w.text}</span>
               </a>
-            </h2>
-            <div class={site.announcements.scrollable ? 'scrollable-list' : ''}>
-              <table style="width: 100%; border-collapse: collapse;">
-                <tbody>
-                  {renderedAnnouncements.map(({ item, rendered: { Content } }) => (
-                    <tr style="border-bottom: 1px solid var(--global-divider-color);">
-                      <td style="padding: 0.5rem 1rem 0.5rem 0; white-space: nowrap; vertical-align: top; color: var(--global-text-color-light); font-size: 0.8rem;">
-                        {formatDate(item.data.date)}
-                      </td>
-                      <td style="padding: 0.5rem 0; font-size: 0.9rem; color: var(--global-text-color);">
-                        <Content />
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            ))
+          }
+        </div>
+      </section>
+
+      {
+        renderedNews.length > 0 && (
+          <section class="home-section">
+            <h2>News</h2>
+            <ul class="news">
+              {renderedNews.map(({ item, Content }) => (
+                <li>
+                  <span class="news-date">{monthYear(item.data.date)}</span>
+                  <div class="news-body">
+                    <Content />
+                  </div>
+                </li>
+              ))}
+            </ul>
           </section>
         )
       }
 
-      <!-- Latest posts -->
       {
-        site.latestPosts.enabled && allPosts.length > 0 && (
-          <section class="mt-8">
-            <h2 style="color: var(--global-text-color); border-bottom: 1px solid var(--global-divider-color); padding-bottom: 0.3rem;">
-              <a href={`${site.base}/blog/`} style="color: inherit; text-decoration: none;">
-                latest posts
-              </a>
-            </h2>
-            <div class={site.latestPosts.scrollable ? 'scrollable-list' : ''}>
-              <table style="width: 100%; border-collapse: collapse;">
-                <tbody>
-                  {allPosts.map((post) => (
-                    <tr style="border-bottom: 1px solid var(--global-divider-color);">
-                      <td style="padding: 0.5rem 1rem 0.5rem 0; white-space: nowrap; vertical-align: top; color: var(--global-text-color-light); font-size: 0.8rem;">
-                        {formatDate(post.data.date)}
-                      </td>
-                      <td style="padding: 0.5rem 0; font-size: 0.9rem;">
-                        <a
-                          href={`${site.base}/blog/${post.id}/`}
-                          style="color: var(--global-theme-color); text-decoration: none;"
-                        >
-                          {post.data.title}
-                        </a>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-        )
-      }
-
-      <!-- Selected publications -->
-      {
-        site.selectedPapers.enabled && selectedPapers.length > 0 && (
-          <section class="mt-8">
-            <h2 style="color: var(--global-text-color); border-bottom: 1px solid var(--global-divider-color); padding-bottom: 0.3rem;">
-              <a
-                href={`${site.base}/research/#publications`}
-                style="color: inherit; text-decoration: none;"
-              >
-                earlier work
-              </a>
-            </h2>
-            <ol class="m-0 list-none p-0">
-              {selectedPapers.map((entry) => {
-                const title = getTitle(entry);
-                const authors = getAuthors(entry);
-                const venue = getVenue(entry);
-                const year = getYear(entry);
-                const abbr = entry.fields.abbr;
-                const url =
-                  entry.fields.html ??
-                  (entry.fields.doi ? `https://doi.org/${entry.fields.doi}` : '');
-                const award = entry.fields.award;
-                return (
-                  <li class="mb-4 text-sm" style="line-height: 1.6;">
-                    {abbr && <span class="badge-abbr mr-2">{abbr}</span>}
-                    {url ? (
-                      <a
-                        href={url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style="color: var(--global-text-color); font-weight: 600; text-decoration: none;"
-                      >
-                        {title}
-                      </a>
-                    ) : (
-                      <strong style="color: var(--global-text-color);">{title}</strong>
-                    )}
-                    <br />
-                    <span style="color: var(--global-text-color-light);">{authors}</span>
-                    {(venue || year) && (
-                      <>
-                        {' · '}
-                        <em style="color: var(--global-text-color-light);">
-                          {venue}
-                          {venue && year ? ', ' : ''}
-                          {year || ''}
-                        </em>
-                      </>
-                    )}
-                    {award && (
-                      <span class="badge-abbr ml-2" style="background-color: #f59e0b;">
-                        {entry.fields.award_name ?? '🏆'}
-                      </span>
-                    )}
-                  </li>
-                );
-              })}
+        papers.length > 0 && (
+          <section class="home-section">
+            <h2>Publications</h2>
+            <ol class="pubs">
+              {papers.map((p) => (
+                <li>
+                  {p.abbr && <span class="abbr">{p.abbr}</span>}
+                  {p.url ? (
+                    <a class="pub-title" href={p.url} target="_blank" rel="noopener noreferrer">
+                      {p.title}
+                    </a>
+                  ) : (
+                    <strong class="pub-title">{p.title}</strong>
+                  )}
+                  <span class="pub-meta">
+                    {p.authors}
+                    {` · ${[p.venue, p.year].filter(Boolean).join(', ')}`}
+                  </span>
+                </li>
+              ))}
             </ol>
-            <p class="mt-2 text-sm">
-              <a
-                href={`${site.base}/research/#publications`}
-                style="color: var(--global-theme-color); text-decoration: none;"
-              >
-                Publications on the research page &rarr;
-              </a>
+            <p class="more">
+              <a href={withBase('/research/#publications')}>All publications &rarr;</a>
             </p>
           </section>
         )
@@ -227,13 +165,200 @@ const renderedAnnouncements = await Promise.all(
     display: table;
     clear: both;
   }
+
   .post-title {
-    font-size: 2rem;
-    font-weight: 700;
     margin-bottom: 0.25rem;
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: var(--global-text-color);
   }
+
   .desc {
-    font-size: 1rem;
     margin-bottom: 1rem;
+    font-size: 1.02rem;
+    color: var(--global-text-color-light);
+  }
+
+  .bio {
+    max-width: 46rem;
+  }
+
+  .hero {
+    margin: 2rem 0 0;
+  }
+
+  .hero img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 21 / 9;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .hero figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--global-text-color-light);
+  }
+
+  .home-section {
+    margin-top: 2.75rem;
+  }
+
+  .home-section h2 {
+    margin: 0 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--global-divider-color);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--global-text-color);
+  }
+
+  /* Selected work */
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .work-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    color: var(--global-text-color);
+    text-decoration: none;
+  }
+
+  .work-img {
+    display: block;
+    aspect-ratio: 4 / 3;
+    margin-bottom: 0.4rem;
+    overflow: hidden;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 8px;
+    background: var(--global-card-bg-color);
+  }
+
+  .work-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+
+  .work-card:hover .work-img img {
+    transform: scale(1.04);
+  }
+
+  .work-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .work-card:hover .work-title {
+    color: var(--global-theme-color);
+  }
+
+  .work-text {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--global-text-color-light);
+  }
+
+  /* News */
+  .news {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .news li {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+
+  .news-date {
+    font-size: 0.9rem;
+    color: var(--global-text-color-light);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .news-body {
+    max-width: 46rem;
+    font-size: 0.97rem;
+    line-height: 1.6;
+  }
+
+  .news-body :global(p) {
+    margin: 0;
+  }
+
+  .news-body :global(a) {
+    color: var(--global-theme-color);
+  }
+
+  /* Publications */
+  .pubs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pubs li {
+    margin-bottom: 1rem;
+    line-height: 1.55;
+  }
+
+  .abbr {
+    display: inline-block;
+    margin-right: 0.5rem;
+    padding: 0 0.45rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 3px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--global-text-color-light);
+    vertical-align: 0.1em;
+  }
+
+  .pub-title {
+    font-weight: 600;
+    color: var(--global-text-color);
+    text-decoration: none;
+  }
+
+  a.pub-title:hover {
+    color: var(--global-theme-color);
+  }
+
+  .pub-meta {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--global-text-color-light);
+  }
+
+  .more a {
+    color: var(--global-theme-color);
+    text-decoration: none;
+  }
+
+  @media (max-width: 760px) {
+    .work-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero img {
+      aspect-ratio: 16 / 9;
+    }
+
+    .news li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.15rem;
+    }
   }
 </style>

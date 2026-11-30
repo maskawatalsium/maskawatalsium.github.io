@@ -1,5 +1,5 @@
 ---
-title: ExB Probe for Ion-Velocity Diagnostics of Electric-Propulsion Plasmas
+title: E×B Probe for Ion-Velocity Diagnostics of Electric-Propulsion Plasmas
 description: A modular Wien-filter probe that separates the ion charge states in a Hall-thruster plume by their velocity.
 category: research
 importance: 1
@@ -34,7 +34,7 @@ links:
     href: /projects/exb-matrix-analysis/
 ---
 
-A Hall thruster plume contains Xe⁺, Xe²⁺ and Xe³⁺ ions. An ExB probe crosses an electric and a
+A Hall thruster plume contains Xe⁺, Xe²⁺ and Xe³⁺ ions. An E×B probe crosses an electric and a
 magnetic field so that only ions with velocity _v = E/B_ reach the collector; sweeping the plate
 voltage at a fixed magnetic field turns the beam into a velocity spectrum, one peak per charge state.
 

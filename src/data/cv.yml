@@ -1,13 +1,9 @@
-# RenderCV YAML format — https://docs.rendercv.com/
-# Merged from: Academic CV.pdf (primary), EUROPASS.pdf, Sium's Professional CV.
-# Phone number, home address and referees are intentionally not published.
-
 cv:
   name: Maskawat Al Sium
   location: Beijing, China
   email: maskawatalsium@bit.edu.cn
   website: https://maskawatalsium.github.io
-  summary: MSc student in Aerospace Engineering at Beijing Institute of Technology working on electric propulsion — plasma diagnostics, hollow cathodes and ExB probes.
+  summary: MSc student in Aerospace Engineering at Beijing Institute of Technology working on electric propulsion — plasma diagnostics, hollow cathodes and E×B probes.
   social_networks:
     - network: LinkedIn
       username: maskawat-al-sium
@@ -33,18 +29,18 @@ cv:
         start_date: 2021-09
         end_date: 2025-06
         highlights:
-          - 'Cumulative GPA 3.80 / 5.00; ranked in the top 10 % of the class every year'
+          - 'Cumulative GPA 3.80 / 5.00; ranked in the top 10% of the class every year'
           - 'Thesis: Investigation of the Temperature and Discharge Characteristics of High-Current Hollow Cathode (supervisor: Dr. Zhang Hui)'
 
     # Research entries: shown on the CV page; the Research page covers them in depth.
     research:
       - company: High-Power Electric Propulsion Lab, Beijing Institute of Technology
-        position: Research Assistant — ExB probe for ion-velocity diagnostics
+        position: Research Assistant — E×B probe for ion-velocity diagnostics
         location: Beijing, China
         start_date: 2025-09
         end_date: present
         highlights:
-          - 'Designed and prepared for manufacture a modular ExB probe (interchangeable collimators, drift tubes, filter electrodes, collector) with full SolidWorks drawings'
+          - 'Designed and prepared for manufacture a modular E×B probe (interchangeable collimators, drift tubes, filter electrodes, collector) with full SolidWorks drawings'
           - 'Simulated electric/magnetic fields, ion trajectories and collector footprints in COMSOL to optimise geometry for ion-velocity selection'
           - 'Defined the test protocol: 40–220 V plate-voltage sweep, magnetic-field mapping and sensitive collector-current measurement'
 
@@ -56,7 +52,7 @@ cv:
         highlights:
           - 'Designed and fabricated a 50 A-class heater-less LaB₆ cathode (CNC, EDM) with embedded Type-C W-Re thermocouples'
           - 'Measured 920–1,470 K (≈400 K gradient), negative-resistance voltage behaviour and a plume-to-spot transition at 30–35 A over 10–50 A and 5–20 sccm xenon'
-          - 'Validated a 0-D MATLAB plasma-thermal model against the data; it captured the trends but over-predicted temperature by about 18 % at 50 A'
+          - 'Validated a 0-D MATLAB plasma-thermal model against the data; it captured the trends but over-predicted temperature by about 18% at 50 A'
 
     experience:
       - company: Beijing Renhe Huizhi Information Technology Co., Ltd.
@@ -88,7 +84,7 @@ cv:
           - 'Worked day to day with Slack and IT-operations tools as part of the support team'
 
       - company: NCEPU International Students' Union
-        position: Operation and Event Planner, Academic Department
+        position: Operations and Event Planner, Academic Department
         location: Beijing, China
         start_date: 2023-12
         end_date: 2025-06
@@ -104,10 +100,12 @@ cv:
           - 'Coordinated cultural-exchange events and managed communication with members and external partners'
 
       - company: North China Electric Power University
-        position: Alumni Liaison, Class of 2026
+        position: Alumni Liaison, Class of 2025
         location: Beijing, China
         start_date: 2025
         end_date: 2026
+        highlights:
+          - "Act as the contact between my graduating class and the university's alumni network"
 
     publications:
       - title: 'Comprehensive Analysis of Cesium Silver Bismuth Bromide Perovskite Solar Cells: Enhancing Performance through Optimization and Modeling'
@@ -144,13 +142,13 @@ cv:
         date: '2025'
         issuer: North China Electric Power University
         highlights:
-          - 'For ranking at the top of the class with excellent academic results and overall achievements'
+          - 'For excellent academic results and overall achievements throughout the BSc'
 
       - name: Certificate of Recognition — BCYSA Campus Ambassador
         date: '2024'
         issuer: Bangladesh–China Youth Student Association
         highlights:
-          - 'For a one-year term as Campus Ambassador (Jul 2023 – Aug 2024) strengthening Bangladesh–China cultural exchange'
+          - 'Campus Ambassador, Jul 2023 – Aug 2024, for strengthening Bangladesh–China cultural exchange'
 
       - name: Certificate of Appreciation
         date: '2024'
@@ -183,7 +181,7 @@ cv:
       - name: Volunteer, 11th Inspiration English Club
         date: '2024'
         issuer: International Education Institute, NCEPU · Jun 2024
-      - name: Performer, 5th International Cultural Festival
+      - name: Participant, 5th International Cultural Festival
         date: '2024'
         issuer: International Education Institute, NCEPU · May 2024
       - name: Member, Academic Department of the International Students' Union

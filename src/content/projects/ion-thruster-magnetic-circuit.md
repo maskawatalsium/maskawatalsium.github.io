@@ -1,10 +1,11 @@
 ---
 title: Magnetic Circuit for a 200 mm Ion Thruster
 description: Fabricating the magnetic circuit of a laboratory 200 mm ion thruster, with simulated maps of the field it produces.
-importance: 7
+importance: 2
+period: 2025
 affiliation: Laboratory project
 methods: [Magnetic circuit assembly, coil winding and fitting]
-tools: [SolidWorks]
+tools: [SolidWorks, COMSOL Multiphysics]
 figures:
   - src: /assets/img/projects/ion-magnetic-circuit.jpg
     caption: The fabricated magnetic circuit with its excitation coils, beside the CAD model.

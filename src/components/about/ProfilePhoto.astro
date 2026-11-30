@@ -17,7 +17,7 @@ const {
 } = Astro.props;
 
 const imgSrc = withBase(src);
-const fallback = withBase('/assets/img/profile-placeholder.svg');
+const fallback = withBase(site.author.avatar);
 const imgClass = circular ? 'img-fluid z-depth-1 rounded-circle' : 'img-fluid z-depth-1 rounded';
 ---
 

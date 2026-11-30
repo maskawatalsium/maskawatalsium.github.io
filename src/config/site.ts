@@ -36,7 +36,7 @@ export const site = {
 
   /** Site description. Used in meta tags. */
   description:
-    'Maskawat Al Sium — MSc student in Aerospace Engineering at Beijing Institute of Technology, working on electric propulsion, hollow cathodes and ExB probe plasma diagnostics.',
+    'Maskawat Al Sium — MSc student in Aerospace Engineering at Beijing Institute of Technology, working on electric propulsion, hollow cathodes and E×B probe plasma diagnostics.',
 
   /** Language code for the site. */
   lang: 'en',
@@ -92,9 +92,9 @@ export const site = {
     researchgate_username: undefined as string | undefined,
     arxiv_id: undefined as string | undefined,
     youtube_id: undefined as string | undefined,
-    instagram_username: 'maskawat_prime' as string | undefined,
+    instagram_username: undefined as string | undefined,
     /** Facebook username — the part after facebook.com/ */
-    facebook_username: 'maskawatprime' as string | undefined,
+    facebook_username: undefined as string | undefined,
     mastodon_url: undefined as string | undefined,
     bluesky_handle: undefined as string | undefined,
     medium_username: undefined as string | undefined,
@@ -137,7 +137,7 @@ export const site = {
      * Text shown in footer. HTML is supported.
      * Leave empty string to hide.
      */
-    text: `Built with <a href="https://github.com/dadangnh/as-folio" target="_blank" rel="noopener noreferrer">as-folio</a>.`,
+    text: '',
     /** Show "Last updated" timestamp in footer. */
     lastUpdated: false,
     /** Path to impressum/legal page (EU GDPR). Leave undefined to hide. */
@@ -148,75 +148,14 @@ export const site = {
      * 'normal'  — sits at the natural bottom of page content (only visible when scrolled down)
      * 'hidden'  — footer is not rendered at all
      */
-    position: 'sticky' as 'sticky' | 'normal' | 'hidden',
+    position: 'normal' as 'sticky' | 'normal' | 'hidden',
   },
 
   // ─── CV page ───────────────────────────────────────────────────────────────
 
   cv: {
-    /**
-     * Which CV data format to render.
-     * 'rendercv' → reads src/data/cv.yml (RenderCV YAML format)
-     * 'jsonresume' → reads src/data/resume.json (JSONResume format)
-     */
-    format: 'rendercv' as 'rendercv' | 'jsonresume',
     /** Path to CV PDF for the download button in public/assets/pdf/. */
     pdfPath: '/assets/pdf/Maskawat_Al_Sium_CV.pdf',
-  },
-
-  // ─── Blog ──────────────────────────────────────────────────────────────────
-
-  blog: {
-    /** Name shown in the blog page heading. */
-    name: 'as-folio',
-    description: 'A simple, clean, and responsive Astro template for academics.',
-    /** Number of posts per page. */
-    postsPerPage: 5,
-    /**
-     * Tags shown as badges on the blog listing page header.
-     * Users can click them to filter posts by tag.
-     */
-    displayTags: ['formatting', 'images', 'links', 'math', 'code', 'blockquotes'],
-    /** Categories shown as badges on the blog listing page header. */
-    displayCategories: [] as string[],
-    /**
-     * External post sources (fetched at build time).
-     * Each entry is either an RSS feed URL or a list of individual post objects.
-     */
-    externalSources: [] as Array<{
-      name: string;
-      rssUrl?: string;
-      posts?: Array<{ url: string; publishedDate: string }>;
-      categories?: string[];
-      tags?: string[];
-    }>,
-    /** Average reading speed (words per minute) used for reading-time estimates. */
-    wordsPerMinute: 200 as number,
-    /** Message shown on the blog listing page when no posts exist. */
-    emptyMessage: 'No posts yet. Check back soon!',
-  },
-
-  // ─── About page sections ──────────────────────────────────────────────────
-
-  announcements: {
-    /** Show news/announcements section on the about page. */
-    enabled: false,
-    /** Enable vertical scroll if more than 3 items. */
-    scrollable: true,
-    /** Max news items to show (undefined = show all). */
-    limit: 5 as number | undefined,
-  },
-
-  latestPosts: {
-    /** Show latest blog posts section on the about page. */
-    enabled: false,
-    scrollable: true,
-    limit: 3 as number | undefined,
-  },
-
-  selectedPapers: {
-    /** Show selected publications section on the about page. */
-    enabled: true,
   },
 
   // ─── Features ─────────────────────────────────────────────────────────────
@@ -226,12 +165,8 @@ export const site = {
     darkmode: true,
     /** Enable ⌘K search. */
     search: true,
-    /** Enable reading progress bar on blog posts. */
-    progressBar: false,
     /** Show back-to-top button. */
     backToTop: true,
-    /** Enable automatic masonry layout for project cards. */
-    masonry: true,
     /** Enable click-to-zoom on images (medium-zoom). */
     mediumZoom: true,
     /** Show styled CSS tooltips on hover for project card icons and publication annotations.
@@ -239,47 +174,11 @@ export const site = {
     tooltips: false,
     /** Enable GDPR-compliant cookie consent dialog. */
     cookieConsent: false,
-    /** Enable newsletter subscription form. */
-    newsletter: false,
-    /**
-     * Enable video embedding for BibTeX entries.
-     * If false, video links open in a new tab instead.
-     */
-    videoEmbedding: false,
     /**
      * Enable Astro View Transitions for smooth page-to-page animations.
      * Disable if you prefer full page reloads (e.g. for accessibility reasons).
      */
     viewTransitions: true,
-    /** Show social sharing links (X, LinkedIn, Facebook, email) at the bottom of blog posts. */
-    socialShare: false,
-  },
-
-  // ─── Giscus comments ──────────────────────────────────────────────────────
-  // Follow setup at https://giscus.app/ then fill in the values below.
-
-  giscus: {
-    /** Set to true once you've configured the fields below. */
-    enabled: false,
-    /**
-     * When true, Giscus is hidden behind a "Load comments" button — the
-     * giscus.app script is only fetched after the user opts in.
-     * Recommended for GDPR compliance (giscus sets third-party cookies).
-     * Default: true.
-     */
-    lazyLoad: true,
-    repo: '' as `${string}/${string}`,
-    repoId: '',
-    category: 'Comments',
-    categoryId: '',
-    /** How to map discussions to pages. */
-    mapping: 'title' as 'pathname' | 'url' | 'title' | 'og:title',
-    strict: true,
-    reactionsEnabled: true,
-    inputPosition: 'bottom' as 'top' | 'bottom',
-    darkTheme: 'dark',
-    lightTheme: 'light',
-    lang: 'en',
   },
 
   // ─── Analytics ────────────────────────────────────────────────────────────
@@ -305,27 +204,7 @@ export const site = {
     /** Include Open Graph meta tags. */
     enabled: true,
     /** Default OG image path (in public/). */
-    image: '' as string,
-  },
-
-  // ─── Newsletter ───────────────────────────────────────────────────────────
-
-  newsletter: {
-    /** Loops.so form endpoint. */
-    endpoint: '' as string,
-  },
-
-  // ─── Teaching page ────────────────────────────────────────────────────────
-
-  teaching: {
-    /**
-     * Google Calendar ID for the "Upcoming Events" section.
-     * Set to a calendar address like 'user@gmail.com' to show the embed.
-     * Leave empty string to hide the calendar section entirely.
-     */
-    calendarId: '' as string,
-    /** Timezone for the Google Calendar embed (e.g., 'America/New_York'). */
-    timezone: 'America/New_York' as string,
+    image: '/assets/img/og-default.jpg' as string,
   },
 
   // ─── Publications ─────────────────────────────────────────────────────────
@@ -366,36 +245,6 @@ export const site = {
       searchPlaceholder: 'Search publications\u2026',
       noResults: 'No publications match your search.',
     },
-  },
-
-  // ─── Repositories ────────────────────────────────────────────────────────
-
-  repositories: {
-    /** Show GitHub user stats cards. */
-    githubUsers: true,
-    /** Show GitHub repository pin cards. */
-    githubRepos: true,
-    /** Show GitHub trophy stats (repo_trophies). Disabled by default — the service has known reliability issues. */
-    trophies: false,
-    /** Theme for light mode (from github-readme-stats themes). */
-    themeLight: 'default' as string,
-    /** Theme for dark mode. */
-    themeDark: 'dark' as string,
-    /** Trophy card theme for light mode (from github-profile-trophy themes). */
-    trophyThemeLight: 'flat' as string,
-    /** Trophy card theme for dark mode. */
-    trophyThemeDark: 'gitdimmed' as string,
-  },
-
-  // ─── Comments ─────────────────────────────────────────────────────────────
-
-  comments: {
-    /**
-     * Disqus shortname — the subdomain part of YOUR-SHORTNAME.disqus.com.
-     * Required when a post sets `disqus: true` in frontmatter.
-     * Leave empty string if not using Disqus.
-     */
-    disqusShortname: '' as string,
   },
 
   // ─── Page copy ────────────────────────────────────────────────────────────
@@ -440,10 +289,10 @@ export const site = {
      *   Custom hover:     { light: '#0076df', dark: '#68c0d9', hoverLight: '#0a53be', hoverDark: '#9fd8ea' }
      */
     color: {
-      light: 'auto' as string,
-      dark: 'auto' as string,
-      hoverLight: 'auto' as string,
-      hoverDark: 'auto' as string,
+      light: '#1f4e79' as string,
+      dark: '#8db9e3' as string,
+      hoverLight: '#163a5c' as string,
+      hoverDark: '#b5d3f0' as string,
     },
   },
 } as const;

@@ -25,7 +25,7 @@ figures:
   **29.3 m/s**, burnout at 0.73 s, flight time 15.9 s.
 - Ran a **steady-wind study at 1–4 m/s** with turbulence off. The rocket weathercocks into the wind
   on the way up and drifts downwind under the parachute: landing distance grows about **10 m per
-  1 m/s** of wind (9.6 m → 39.0 m), while apogee drops by only 3 %.
+  1 m/s** of wind (9.6 m → 39.0 m), while apogee drops by only 3%.
 - Wrote the plan for the onboard logger — sensor channels, CSV data contract, bench tests, and how
   to compare body-frame accelerometer data with the simulated world-frame acceleration.
 

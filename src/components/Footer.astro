@@ -1,8 +1,6 @@
 ---
 import { site } from '@config/site';
 
-import SocialLinks from './SocialLinks.astro';
-
 const year = new Date().getFullYear();
 const lastUpdated = new Date().toLocaleDateString('en-US', {
   year: 'numeric',
@@ -21,8 +19,6 @@ const footerStyle = [
 
 <footer style={footerStyle}>
   <div class="page-container footer-row text-sm">
-    <SocialLinks class="footer-social" size={15} />
-    <span class="footer-sep" aria-hidden="true"></span>
     <p class="footer-text">
       &copy; {year}
       {site.author.name}.
@@ -48,18 +44,6 @@ const footerStyle = [
     gap: 0.35rem 1rem;
   }
 
-  .footer-row :global(.footer-social) {
-    gap: 0.95rem;
-    align-items: center;
-  }
-
-  .footer-sep {
-    width: 1px;
-    height: 0.9rem;
-    background: currentColor;
-    opacity: 0.35;
-  }
-
   .footer-text {
     margin: 0;
     font-size: 0.8rem;
@@ -72,11 +56,5 @@ const footerStyle = [
   footer a:hover {
     color: var(--global-footer-text-color);
     text-decoration: underline;
-  }
-
-  @media (max-width: 560px) {
-    .footer-sep {
-      display: none;
-    }
   }
 </style>

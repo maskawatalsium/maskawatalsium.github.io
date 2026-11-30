@@ -1,13 +1,13 @@
 ---
 title: Thermal and Discharge Characterisation of a 50 A LaB₆ Hollow Cathode
-description: Designing, building and instrumenting a high-current hollow cathode to measure how its emitter temperature and discharge change with current and xenon flow.
+description: Designing, building and instrumenting a high-current, heater-less hollow cathode to measure how its emitter temperature and discharge change with current and xenon flow.
 category: research
 importance: 2
 period: Jan 2024 – Jun 2025
 affiliation: BSc thesis, North China Electric Power University · Supervisor Dr. Zhang Hui
 methods: [Type-C (W-Re) thermocouples in the emitter, voltage–current and power sweeps, 0-D plasma-thermal model]
 tools: [SolidWorks, AutoCAD, MATLAB, CNC and EDM machining]
-status: Undergraduate thesis, June 2025
+status: Completed June 2025
 figures:
   - src: /assets/video/hc-discharge.mp4
     type: video
@@ -66,5 +66,5 @@ Over 10–50 A and 5–20 sccm xenon the emitter ran at about **920–1,470 K** 
 **400 K**. Temperature rose steadily with discharge current at every flow rate. The discharge showed
 negative-resistance behaviour — voltage fell as current rose — and switched from plume to spot mode
 at about **30–35 A**. A 0-D MATLAB plasma-thermal model of the insert and orifice regions followed
-the measured trends, but the two differed by about **18 % at 50 A**, pointing to radiative and
+the measured trends but over-predicted temperature by about **18% at 50 A**, pointing to radiative and
 conductive losses that a 0-D model leaves out.
