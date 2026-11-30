@@ -289,10 +289,10 @@ export const site = {
      *   Custom hover:     { light: '#0076df', dark: '#68c0d9', hoverLight: '#0a53be', hoverDark: '#9fd8ea' }
      */
     color: {
-      light: '#1f4e79' as string,
-      dark: '#8db9e3' as string,
-      hoverLight: '#163a5c' as string,
-      hoverDark: '#b5d3f0' as string,
+      light: '#9b1c31' as string,
+      dark: '#e8848f' as string,
+      hoverLight: '#7a1526' as string,
+      hoverDark: '#f2aab2' as string,
     },
   },
 } as const;

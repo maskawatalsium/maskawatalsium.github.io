@@ -18,7 +18,7 @@ corepack yarn test                   # vitest unit tests
 
 ## Structure
 
-- `src/config/site.ts`: identity, socials, menu, theme colour (accent `#1f4e79`), CV PDF path.
+- `src/config/site.ts`: identity, socials, menu, theme colour (accent `#9b1c31`, font IBM Plex Sans), CV PDF path.
 - `src/content/projects/*.md`: research entries (`category: research`) and projects. Front matter
   holds `period`, `affiliation`, `methods`, `tools`, `status`, `figures`, `links`.
 - `src/content/announcements/*.md`: home-page news (newest three shown).

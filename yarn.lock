@@ -1233,6 +1233,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@fontsource/ibm-plex-sans@npm:5.2.6":
+  version: 5.2.6
+  resolution: "@fontsource/ibm-plex-sans@npm:5.2.6"
+  checksum: 10c0/3dd21b15b0ce4099db26ae711c62a7d4b3a2e185dbfed2374013364269684ffe2ea7af4b9e93cbe4f09b35c8155cef03d60f40a590a233bd45735a5160ffbf8c
+  languageName: node
+  linkType: hard
+
 "@fontsource/roboto-condensed@npm:^5.2.8":
   version: 5.2.8
   resolution: "@fontsource/roboto-condensed@npm:5.2.8"
@@ -7225,6 +7232,7 @@ __metadata:
     "@commitlint/cli": "npm:^21.0.0"
     "@commitlint/config-conventional": "npm:^21.0.0"
     "@eslint/js": "npm:^10.0.0"
+    "@fontsource/ibm-plex-sans": "npm:5.2.6"
     "@fontsource/roboto": "npm:^5.2.10"
     "@fontsource/roboto-condensed": "npm:^5.2.8"
     "@fontsource/source-code-pro": "npm:^5.2.7"
