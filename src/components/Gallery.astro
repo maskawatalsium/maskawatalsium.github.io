@@ -387,7 +387,9 @@ const many = items.length > 1;
 </script>
 
 <style>
+  /* Media is kept at a standard reading-column size rather than the full page width. */
   .gallery {
+    max-width: 860px;
     margin-top: 2rem;
     --plyr-color-main: var(--global-theme-color);
   }
@@ -419,7 +421,7 @@ const many = items.length > 1;
     width: auto;
     height: auto;
     max-width: 100%;
-    max-height: min(72vh, 680px);
+    max-height: min(60vh, 520px);
     border: 1px solid var(--global-divider-color);
     border-radius: 6px;
     background: #fff;
@@ -598,7 +600,7 @@ const many = items.length > 1;
 
   .g-thumbs .swiper-slide {
     position: relative;
-    width: 104px;
+    width: 84px;
     aspect-ratio: 4 / 3;
     display: grid;
     place-items: center;
@@ -679,7 +681,7 @@ const many = items.length > 1;
     }
 
     .g-thumbs .swiper-slide {
-      width: 80px;
+      width: 68px;
     }
   }
 </style>
